@@ -1,106 +1,114 @@
-import { useEffect, useState } from "react";
-import { nav } from "../data/site";
-import { useActiveSection } from "../hooks/useActiveSection";
-import { SharedLayoutBg } from "@/components/beui/shared-layout-bg";
-import { CtaLink } from "./CtaLink";
+import { useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { nav } from "@/data/site";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import { useTheme } from "@/hooks/useTheme";
+import { cn } from "@/lib/utils";
+import { RollText } from "./ui/RollText";
 
-const links = [{ id: "home", label: "Home" }, ...nav] as const;
-const sectionIds = ["home", ...nav.map((n) => n.id)] as const;
+const ids = nav.map((n) => n.id);
+
+/** Sub-sections under Experience; each gets its own dot. */
+const subDots: Partial<Record<(typeof nav)[number]["id"], number>> = { experience: 3 };
 
 export function Navbar() {
-  const active = useActiveSection(sectionIds);
-  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(ids);
+  const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const main = document.getElementById("main");
-    if (main) {
-      if (open) main.setAttribute("inert", "");
-      else main.removeAttribute("inert");
-    }
-    return () => {
-      document.body.style.overflow = "";
-      main?.removeAttribute("inert");
-    };
-  }, [open]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  const close = () => setOpen(false);
-
   return (
-    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="nav-inner">
-        <a href="#home" className="nav-mark" onClick={close}>
-          anurag
+    <header className="fixed top-4 left-1/2 z-50 w-[calc(100%-3rem)] -translate-x-1/2 md:w-max">
+      <nav
+        aria-label="Primary"
+        className="relative flex h-14 items-center justify-between gap-1 rounded-full bg-white/80 p-2 shadow-[0_8px_30px_rgb(25_25_25/0.08)] ring-1 ring-ink/10 backdrop-blur-xl md:justify-center dark:bg-[#1c1c1c]/80 dark:ring-white/10"
+      >
+        <a
+          href="#home"
+          className="flex h-10 items-center rounded-full px-4 text-sm font-semibold tracking-tight md:hidden"
+        >
+          Anurag
         </a>
 
-        <nav className="nav-links max-[860px]:hidden" aria-label="Primary">
-          <SharedLayoutBg inset={0} className="w-auto flex-row gap-1" pillClassName="rounded-full bg-white/10">
-            {links.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={active === item.id ? "is-active" : ""}
-                aria-current={active === item.id ? "location" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </SharedLayoutBg>
-        </nav>
+        <ul className="hidden items-center md:flex">
+          {nav.map((item) => {
+            const isActive = active === item.id;
+            const dots = subDots[item.id] ?? 1;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className={cn(
+                    "group relative flex flex-col items-center px-4 pt-1 pb-2.5 text-sm font-semibold transition-colors",
+                    isActive ? "text-ink dark:text-white" : "text-gray-500 hover:text-ink dark:text-gray-400 dark:hover:text-white",
+                  )}
+                >
+                  <RollText>{item.label}</RollText>
+                  <span className="absolute bottom-1 flex gap-1" aria-hidden="true">
+                    {Array.from({ length: dots }, (_, i) => (
+                      <span
+                        key={i}
+                        className={cn(
+                          "size-1 rounded-full transition-colors duration-300",
+                          isActive ? "bg-ink dark:bg-white" : "bg-gray-300 dark:bg-white/20",
+                        )}
+                      />
+                    ))}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
 
-        <CtaLink href="#contact" size="sm" wrapperClassName="max-[860px]:hidden">
-          Let’s talk
-        </CtaLink>
+        <span className="mx-1 hidden h-6 w-px bg-ink/15 md:block dark:bg-white/15" aria-hidden="true" />
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <span className={`nav-burger ${open ? "is-open" : ""}`} aria-hidden="true" />
-        </button>
-      </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="grid size-10 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-ink dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            {theme === "dark" ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid size-10 place-items-center rounded-full text-ink transition hover:bg-gray-100 md:hidden dark:text-white dark:hover:bg-white/10"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </nav>
 
       <div
-        id="mobile-menu"
-        className={`nav-drawer ${open ? "is-open" : ""}`}
+        id="mobile-nav"
         hidden={!open}
-        aria-hidden={!open}
+        className="mt-2 rounded-3xl bg-white/95 p-2 shadow-[0_10px_30px_rgb(25_25_25/0.1)] ring-1 ring-ink/10 backdrop-blur-xl md:hidden dark:bg-[#1c1c1c]/95 dark:ring-white/10"
       >
-        <nav className="nav-drawer-links" aria-label="Mobile">
-          {links.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={close}
-              className={active === item.id ? "is-active" : ""}
-            >
-              {item.label}
-            </a>
+        <ul>
+          {nav.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold",
+                  active === item.id
+                    ? "bg-gray-100 text-ink dark:bg-white/10 dark:text-white"
+                    : "text-gray-500 dark:text-gray-400",
+                )}
+              >
+                {item.label}
+                {active === item.id ? <span className="size-1.5 rounded-full bg-ink dark:bg-white" /> : null}
+              </a>
+            </li>
           ))}
-          <a href="#contact" className="btn btn-primary" onClick={close}>
-            Let’s talk
-          </a>
-        </nav>
+        </ul>
       </div>
     </header>
   );

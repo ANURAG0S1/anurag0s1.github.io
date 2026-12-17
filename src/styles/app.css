@@ -1,63 +1,60 @@
-/*
- * Entry stylesheet.
- *
- * Tailwind v4 is loaded without its preflight reset, so the site's own reset
- * and styles in index.css stay in charge of everything that has no utility
- * classes. index.css sits in the "legacy" layer, below Tailwind's utilities,
- * so the beUI components' utility classes win where both apply.
- */
-@layer theme, base, legacy, components, utilities;
+@import "tailwindcss";
 
-@import "tailwindcss/theme.css" layer(theme);
-@import "./index.css" layer(legacy);
-@import "tailwindcss/utilities.css" layer(utilities);
+/* Dark mode follows a class on <html>, set by the theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* shadcn-style tokens that beUI components read, mapped to the site palette. */
-:root {
-  --background: var(--bg);
-  --foreground: var(--ink);
-  --card: var(--bg-card);
-  --card-foreground: var(--ink);
-  --primary: var(--accent);
-  --primary-foreground: var(--accent-ink);
-  --muted: var(--bg-hover);
-  --muted-foreground: var(--ink-soft);
-  --border: var(--line-strong);
-  --ring: var(--accent);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-}
-
-/* Keyframes the beUI Marquee expects (from beUI's globals.css). */
 @theme {
-  --animate-marquee: marquee 30s linear infinite;
-  --animate-marquee-vertical: marquee-vertical 30s linear infinite;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-ink: #191919;
 
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-100% - var(--gap, 1rem)));
+  --animate-caret: caret 1s steps(1) infinite;
+  @keyframes caret {
+    50% {
+      opacity: 0;
     }
   }
-  @keyframes marquee-vertical {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(calc(-100% - var(--gap, 1rem)));
-    }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-gray-50 font-sans text-ink dark:bg-[#121212] dark:text-white;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-ink text-white dark:bg-white dark:text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink dark:outline-white;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

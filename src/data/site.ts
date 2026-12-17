@@ -44,8 +44,10 @@ export const site = {
 } as const;
 
 export const nav = [
-  { id: "work", label: "Work" },
-  { id: "practice", label: "Practice" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ] as const;
 

@@ -18,20 +18,21 @@ export const palettes: Record<Visual, Palette> = {
 
 type Props = {
   project: Project;
-  size?: "sm" | "md" | "lg";
+  className?: string;
 };
 
-export function Cover({ project, size = "md" }: Props) {
+/** Generated banner art for a project card: gradient, motif and headline metric. */
+export function Cover({ project, className }: Props) {
   const palette = palettes[project.visual];
-  const gradientId = `cover-${project.id}-${size}`;
+  const gradientId = `cover-${project.id}`;
 
   return (
     <div
-      className={`cover cover-${size}`}
+      className={`relative overflow-hidden ${className ?? ""}`}
       style={{ color: palette.ink }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className="cover-art">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor={palette.from} />
@@ -41,13 +42,15 @@ export function Cover({ project, size = "md" }: Props) {
         <rect width="100" height="100" fill={`url(#${gradientId})`} />
         <CoverMotif visual={project.visual} ink={palette.ink} />
       </svg>
-      {size !== "sm" ? (
-        <div className="cover-type">
-          <span className="cover-cat">AK–{project.index}</span>
-          <strong className="cover-metric">{project.metric ?? project.stack[0]}</strong>
-          <span className="cover-title">{project.metricLabel ?? project.context}</span>
+      <div className="relative flex h-full flex-col justify-between p-6">
+        <span className="font-mono text-xs font-medium tracking-wider opacity-80">AK–{project.index}</span>
+        <div>
+          <strong className="block text-[clamp(2rem,3.4vw,3rem)] leading-none font-semibold tracking-[-0.06em]">
+            {project.metric ?? project.stack[0]}
+          </strong>
+          <span className="mt-1 block text-sm font-medium opacity-80">{project.metricLabel ?? project.context}</span>
         </div>
-      ) : null}
+      </div>
     </div>
   );
 }
