@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/syne";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/geist-mono";
-import "./styles/index.css";
+import "./styles/app.css";
 import App from "./App";
 
 const root = document.getElementById("root");

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { nav, site } from "../data/site";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { CtaLink } from "./CtaLink";
 
 const sections = [{ id: "home", label: "Intro" }, ...nav] as const;
 const sectionIds = sections.map((s) => s.id);
@@ -69,12 +70,12 @@ export function NowPlaying() {
       </div>
 
       <div className="player-actions">
-        <a href={site.resumePath} download className="btn btn-ghost btn-sm">
+        <CtaLink href={site.resumePath} download size="sm" variant="ghost" strength={0.2}>
           Resume
-        </a>
-        <a href={`mailto:${site.email}`} className="btn btn-primary btn-sm">
+        </CtaLink>
+        <CtaLink href={`mailto:${site.email}`} size="sm" strength={0.2}>
           Email me
-        </a>
+        </CtaLink>
       </div>
     </aside>
   );

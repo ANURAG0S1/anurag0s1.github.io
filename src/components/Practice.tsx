@@ -1,8 +1,19 @@
 import { credentials, education, principles, site, skillGroups } from "../data/site";
 import { Reveal } from "./Reveal";
+import { AnimatedNumber } from "@/components/beui/animated-number";
+
+/** Splits "3.5+" into 3.5 and "+" so the number can count up. */
+function parseYears(raw: string): { value: number; suffix: string; decimals: number } | null {
+  const match = /^(\d+(?:\.(\d+))?)(.*)$/.exec(raw.trim());
+  if (!match) return null;
+  const value = Number.parseFloat(match[1] ?? "");
+  if (!Number.isFinite(value)) return null;
+  return { value, suffix: match[3] ?? "", decimals: match[2]?.length ?? 0 };
+}
 
 export function Practice() {
   const { about } = site;
+  const years = parseYears(site.years);
 
   return (
     <section id="practice" className="section" aria-labelledby="practice-heading">
@@ -15,7 +26,15 @@ export function Practice() {
 
         <div className="about-card">
           <div className="about-art" aria-hidden="true">
-            <span>{site.years}</span>
+            {years ? (
+              <AnimatedNumber
+                value={years.value}
+                duration={1.6}
+                format={(n) => `${n.toFixed(years.decimals)}${years.suffix}`}
+              />
+            ) : (
+              <span>{site.years}</span>
+            )}
             <small>years on record</small>
           </div>
           <div className="about-copy">

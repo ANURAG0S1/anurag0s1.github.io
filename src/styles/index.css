@@ -526,8 +526,10 @@ ol {
   font-size: 1.08rem;
 }
 
-.hero-about .genre-row {
+.hero-about .genre-row,
+.hero-about .hero-stack {
   grid-column: 2;
+  min-width: 0;
 }
 
 /* ---------- Pills ---------- */
@@ -737,13 +739,12 @@ ol {
   background: var(--bg-hover);
 }
 
-.album .cover {
+.album .cover-tilt {
   margin-bottom: 8px;
-  transition: transform 0.3s var(--ease);
 }
 
-.album:hover .cover {
-  transform: translateY(-3px);
+.album .cover {
+  box-shadow: none;
 }
 
 .album > strong {
@@ -1350,7 +1351,8 @@ ol {
     grid-template-columns: 1fr;
   }
 
-  .hero-about .genre-row {
+  .hero-about .genre-row,
+  .hero-about .hero-stack {
     grid-column: auto;
   }
 

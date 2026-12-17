@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { nav } from "../data/site";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { SharedLayoutBg } from "@/components/beui/shared-layout-bg";
+import { CtaLink } from "./CtaLink";
 
 const links = [{ id: "home", label: "Home" }, ...nav] as const;
 const sectionIds = ["home", ...nav.map((n) => n.id)] as const;
@@ -47,22 +49,24 @@ export function Navbar() {
           anurag
         </a>
 
-        <nav className="nav-links" aria-label="Primary">
-          {links.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={active === item.id ? "is-active" : ""}
-              aria-current={active === item.id ? "location" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="nav-links max-[860px]:hidden" aria-label="Primary">
+          <SharedLayoutBg inset={0} className="w-auto flex-row gap-1" pillClassName="rounded-full bg-white/10">
+            {links.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={active === item.id ? "is-active" : ""}
+                aria-current={active === item.id ? "location" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </SharedLayoutBg>
         </nav>
 
-        <a href="#contact" className="btn btn-primary nav-cta">
+        <CtaLink href="#contact" size="sm" wrapperClassName="max-[860px]:hidden">
           Let’s talk
-        </a>
+        </CtaLink>
 
         <button
           type="button"

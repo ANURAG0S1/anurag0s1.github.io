@@ -2,6 +2,8 @@ import { useState } from "react";
 import { engineering, experience, projects } from "../data/site";
 import { Cover } from "./Cover";
 import { Reveal } from "./Reveal";
+import { TiltCard } from "@/components/beui/tilt-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/beui/tabs";
 
 export function Work() {
   return (
@@ -71,7 +73,9 @@ function Discography() {
                 aria-controls="liner-notes"
                 onClick={() => setSelectedId(project.id)}
               >
-                <Cover project={project} />
+                <TiltCard max={14} className="cover-tilt rounded-[8px] shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+                  <Cover project={project} />
+                </TiltCard>
                 <strong>{project.name}</strong>
                 <span>{project.context}</span>
               </button>
@@ -81,7 +85,9 @@ function Discography() {
       </ul>
 
       <article id="liner-notes" className="liner" aria-labelledby="liner-title">
-        <Cover project={selected} size="lg" />
+        <TiltCard max={8} className="self-start rounded-[8px] shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+          <Cover project={selected} size="lg" />
+        </TiltCard>
         <div className="liner-body">
           <p className="eyebrow">Release · {selected.context}</p>
           <h4 id="liner-title">{selected.name}</h4>
@@ -116,10 +122,9 @@ function Discography() {
 }
 
 function Eras() {
-  const [active, setActive] = useState(0);
-  const role = experience[active];
+  const [activeId, setActiveId] = useState<string>(experience[0]?.id ?? "");
 
-  if (!role) return null;
+  if (experience.length === 0) return null;
 
   return (
     <div className="block">
@@ -128,61 +133,51 @@ function Eras() {
         <p className="block-sub">Where the work was recorded.</p>
       </Reveal>
 
-      <div className="chip-tabs" role="tablist" aria-label="Roles">
-        {experience.map((item, i) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={`era-tab-${item.id}`}
-            aria-selected={i === active}
-            aria-controls="era-panel"
-            className={`chip-tab ${i === active ? "is-active" : ""}`}
-            onClick={() => setActive(i)}
-          >
-            {item.company}
-          </button>
-        ))}
-      </div>
+      <Tabs value={activeId} onValueChange={setActiveId} className="mt-[18px]">
+        <TabsList aria-label="Roles" className="bg-muted">
+          {experience.map((item) => (
+            <TabsTrigger key={item.id} value={item.id} className="px-4 py-2 text-[0.92rem]">
+              {item.company}
+            </TabsTrigger>
+          ))}
+        </TabsList>
 
-      <article
-        id="era-panel"
-        className="era"
-        role="tabpanel"
-        aria-labelledby={`era-tab-${role.id}`}
-      >
-        <header className="era-head">
-          <div className="era-tile" aria-hidden="true">
-            {role.company.slice(0, 1)}
-          </div>
-          <div>
-            <p className="eyebrow">
-              {role.dates} · {role.location}
-            </p>
-            <h4>
-              {role.role} <span>at {role.company}</span>
-            </h4>
-            <p className="era-summary">{role.summary}</p>
-          </div>
-        </header>
-        <ol className="tracklist tracklist-compact">
-          {role.points.map((point, i) => (
-            <li key={point} className="track">
-              <span className="track-no" aria-hidden="true">
-                <span className="track-num">{i + 1}</span>
-              </span>
-              <span className="track-main">
-                <span>{point}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <ul className="genre-row" aria-label="Technologies">
-          {role.stack.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </article>
+        {experience.map((role) => (
+          <TabsContent key={role.id} value={role.id} className="era mt-5">
+            <header className="era-head">
+              <div className="era-tile" aria-hidden="true">
+                {role.company.slice(0, 1)}
+              </div>
+              <div>
+                <p className="eyebrow">
+                  {role.dates} · {role.location}
+                </p>
+                <h4>
+                  {role.role} <span>at {role.company}</span>
+                </h4>
+                <p className="era-summary">{role.summary}</p>
+              </div>
+            </header>
+            <ol className="tracklist tracklist-compact">
+              {role.points.map((point, i) => (
+                <li key={point} className="track">
+                  <span className="track-no" aria-hidden="true">
+                    <span className="track-num">{i + 1}</span>
+                  </span>
+                  <span className="track-main">
+                    <span>{point}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <ul className="genre-row" aria-label="Technologies">
+              {role.stack.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </TabsContent>
+        ))}
+      </Tabs>
     </div>
   );
 }

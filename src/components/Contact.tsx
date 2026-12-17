@@ -1,5 +1,6 @@
 import { site } from "../data/site";
 import { Reveal } from "./Reveal";
+import { CtaLink } from "./CtaLink";
 
 export function Contact() {
   return (
@@ -17,12 +18,24 @@ export function Contact() {
             </p>
           </Reveal>
           <div className="contact-actions">
-            <a className="btn btn-primary btn-lg" href={`mailto:${site.email}`}>
+            <CtaLink
+              href={`mailto:${site.email}`}
+              size="lg"
+              wrapperClassName="max-[600px]:w-full"
+              className="max-[600px]:w-full max-[600px]:text-[0.92rem]"
+            >
               {site.email}
-            </a>
-            <a className="btn btn-outline btn-lg" href={site.resumePath} download>
+            </CtaLink>
+            <CtaLink
+              href={site.resumePath}
+              download
+              size="lg"
+              variant="outline"
+              wrapperClassName="max-[600px]:w-full"
+              className="max-[600px]:w-full"
+            >
               Download resume
-            </a>
+            </CtaLink>
           </div>
           <ul className="contact-links">
             <li>

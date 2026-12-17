@@ -1,4 +1,8 @@
 import { site } from "../data/site";
+import { Magnetic } from "@/components/beui/magnetic";
+import { Marquee } from "@/components/beui/marquee";
+import { TextReveal } from "@/components/beui/text-reveal";
+import { CtaLink } from "./CtaLink";
 
 export function Hero() {
   const { hero } = site;
@@ -25,7 +29,9 @@ export function Hero() {
             </svg>
             Verified {site.title}
           </p>
-          <h1 id="hero-heading">{hero.name}</h1>
+          <h1 id="hero-heading" aria-label={hero.name}>
+            <TextReveal text={hero.name} split="char" stagger={0.035} delay={0.1} />
+          </h1>
           <p className="hero-listeners">
             <strong>{site.years} years</strong> in production · {site.location}
           </p>
@@ -33,17 +39,19 @@ export function Hero() {
       </div>
 
       <div className="wrap hero-bar">
-        <a href="#work" className="play-btn" aria-label="Play: view selected work">
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-            <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
-          </svg>
-        </a>
-        <a href={site.social.linkedin} target="_blank" rel="noreferrer" className="btn btn-outline">
+        <Magnetic strength={0.3}>
+          <a href="#work" className="play-btn" aria-label="Play: view selected work">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </a>
+        </Magnetic>
+        <CtaLink href={site.social.linkedin} target="_blank" rel="noreferrer" variant="outline">
           Follow
-        </a>
-        <a href="#contact" className="btn btn-ghost">
+        </CtaLink>
+        <CtaLink href="#contact" variant="ghost">
           Let’s talk
-        </a>
+        </CtaLink>
         <span className="hero-eyebrow">{hero.eyebrow}</span>
       </div>
 
@@ -52,11 +60,18 @@ export function Hero() {
           {hero.statement[0]} <em>{hero.statement[1]}</em>
         </p>
         <p className="hero-lede">{hero.lede}</p>
-        <ul className="genre-row" aria-label="Stack">
-          {hero.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <div className="hero-stack" role="group" aria-label="Stack">
+          <Marquee speed={32} gap="8px" className="max-w-full">
+            {hero.stack.map((item) => (
+              <span
+                key={item}
+                className="inline-block rounded-full bg-muted px-3 py-1.5 text-[0.85rem] font-medium text-foreground"
+              >
+                {item}
+              </span>
+            ))}
+          </Marquee>
+        </div>
       </div>
     </section>
   );

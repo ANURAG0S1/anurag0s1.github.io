@@ -1,0 +1,63 @@
+/*
+ * Entry stylesheet.
+ *
+ * Tailwind v4 is loaded without its preflight reset, so the site's own reset
+ * and styles in index.css stay in charge of everything that has no utility
+ * classes. index.css sits in the "legacy" layer, below Tailwind's utilities,
+ * so the beUI components' utility classes win where both apply.
+ */
+@layer theme, base, legacy, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./index.css" layer(legacy);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* shadcn-style tokens that beUI components read, mapped to the site palette. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--bg-card);
+  --card-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-ink);
+  --muted: var(--bg-hover);
+  --muted-foreground: var(--ink-soft);
+  --border: var(--line-strong);
+  --ring: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+/* Keyframes the beUI Marquee expects (from beUI's globals.css). */
+@theme {
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-vertical: marquee-vertical 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+}
