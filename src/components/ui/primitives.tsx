@@ -1,10 +1,11 @@
-import type { ElementType, ReactNode } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState, type ElementType, type ReactNode, type Ref } from "react";
 import { cn } from "@/lib/utils";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
-/** Fades and lifts its children in the first time they scroll into view. */
+/**
+ * Fades and lifts its children in the first time they scroll into view.
+ * Plain CSS transition plus an IntersectionObserver (see .reveal in app.css),
+ * so no animation library ships with the page.
+ */
 export function Reveal({
   children,
   className,
@@ -16,14 +17,36 @@ export function Reveal({
   delay?: number;
   as?: "div" | "li" | "article";
 }) {
-  const Tag = motion[as];
+  const ref = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const Tag = as as "div";
   return (
     <Tag
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.7, ease, delay }}
-      className={className}
+      ref={ref as Ref<HTMLDivElement>}
+      data-shown={shown ? "" : undefined}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
+      className={cn("reveal", className)}
     >
       {children}
     </Tag>

@@ -36,6 +36,10 @@ export function WaveCanvas({
     let frame = 0;
     let visible = true;
     let start = performance.now();
+    // The drift starts once the page has loaded and the browser is idle, so the
+    // animation never competes with the first paint. A still frame shows until then.
+    let started = false;
+    let idle = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -85,7 +89,7 @@ export function WaveCanvas({
 
     const play = () => {
       cancelAnimationFrame(frame);
-      if (reduced) {
+      if (reduced || !started) {
         draw(0);
         return;
       }
@@ -95,9 +99,21 @@ export function WaveCanvas({
     resize();
     play();
 
+    const begin = () => {
+      started = true;
+      start = performance.now();
+      play();
+    };
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(begin, { timeout: 3000 });
+      else idle = globalThis.setTimeout(begin, 1500) as unknown as number;
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
     const ro = new ResizeObserver(() => {
       resize();
-      if (reduced) draw(0);
+      if (reduced || !started) draw(0);
     });
     ro.observe(canvas);
 
@@ -117,12 +133,15 @@ export function WaveCanvas({
 
     // Redraw the still frame when the theme class changes.
     const mo = new MutationObserver(() => {
-      if (reduced) draw(0);
+      if (reduced || !started) draw(0);
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("load", schedule);
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      else globalThis.clearTimeout(idle);
       ro.disconnect();
       io.disconnect();
       mo.disconnect();

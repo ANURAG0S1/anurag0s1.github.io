@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { nav } from "@/data/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -14,6 +14,8 @@ const subDots: Partial<Record<(typeof nav)[number]["id"], number>> = { experienc
 export function Navbar() {
   const active = useActiveSection(ids);
   const { theme, toggle } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [open, setOpen] = useState(false);
 
   return (
@@ -67,10 +69,12 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggle}
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-label={mounted && theme === "dark" ? "Switch to light theme" : mounted ? "Switch to dark theme" : "Switch theme"}
             className="grid size-10 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-ink dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
           >
-            {theme === "dark" ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+            {/* Icons follow the theme class with CSS, so the prerendered HTML is right in both themes. */}
+            <Sun aria-hidden="true" className="hidden size-[18px] dark:block" />
+            <Moon aria-hidden="true" className="size-[18px] dark:hidden" />
           </button>
           <button
             type="button"

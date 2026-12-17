@@ -26,7 +26,7 @@ export function Projects() {
       </Reveal>
 
       <div className="relative mt-12">
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {shown.map((p, i) => (
             <Reveal as="li" key={p.id} delay={0.06 * (i % 2)}>
               <ProjectCard project={p} />

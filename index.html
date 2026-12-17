@@ -1,5 +1,5 @@
 <!doctype html>
-    <html lang="en">
+    <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,8 +52,7 @@
     <meta name="twitter:image" content="https://anurag-kushwaha.in/og-image.png" />
     <meta name="twitter:image:alt" content="Anurag Kushwaha, Full Stack Engineer in Bengaluru: performance migrations, SEO systems and integrations" />
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-83YSJQ495T"></script>
+    <!-- Google Analytics 4: the tag loads after the page has finished loading, so it never delays the first paint. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -61,6 +60,12 @@
       }
       gtag("js", new Date());
       gtag("config", "G-83YSJQ495T");
+      window.addEventListener("load", function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-83YSJQ495T";
+        document.head.appendChild(s);
+      });
     </script>
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -72,44 +77,76 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Anurag Kushwaha",
-        "jobTitle": "Full Stack Engineer",
-        "description": "Full Stack Engineer with 3.5+ years shipping production web systems in Next.js, Angular, and Express.",
-        "url": "https://anurag-kushwaha.in/",
-        "email": "mailto:anuragkush051@gmail.com",
-        "telephone": "+918587822762",
-        "image": "https://anurag-kushwaha.in/og-image.png",
-        "sameAs": [
-          "https://www.linkedin.com/in/anurag0s1",
-          "https://github.com/ANURAG0S1"
-        ],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Cleartrip",
-          "url": "https://www.cleartrip.com"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Starex University"
-        },
-        "knowsAbout": [
-          "React",
-          "Next.js",
-          "Angular",
-          "TypeScript",
-          "JavaScript",
-          "Node.js",
-          "Express.js",
-          "Performance optimization",
-          "SEO",
-          "REST APIs"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bengaluru",
-          "addressCountry": "IN"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://anurag-kushwaha.in/#website",
+            "url": "https://anurag-kushwaha.in/",
+            "name": "Anurag Kushwaha",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://anurag-kushwaha.in/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://anurag-kushwaha.in/#profile",
+            "url": "https://anurag-kushwaha.in/",
+            "name": "Anurag Kushwaha — Full Stack Engineer",
+            "isPartOf": {
+              "@id": "https://anurag-kushwaha.in/#website"
+            },
+            "mainEntity": {
+              "@id": "https://anurag-kushwaha.in/#person"
+            },
+            "inLanguage": "en-IN",
+            "dateModified": "2026-12-17"
+          },
+          {
+            "@type": "Person",
+            "name": "Anurag Kushwaha",
+            "jobTitle": "Full Stack Engineer",
+            "description": "Full Stack Engineer with 3.5+ years shipping production web systems in Next.js, Angular, and Express.",
+            "url": "https://anurag-kushwaha.in/",
+            "email": "mailto:anuragkush051@gmail.com",
+            "telephone": "+918587822762",
+            "image": "https://anurag-kushwaha.in/og-image.png",
+            "sameAs": [
+              "https://www.linkedin.com/in/anurag0s1",
+              "https://github.com/ANURAG0S1"
+            ],
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Cleartrip",
+              "url": "https://www.cleartrip.com"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Starex University"
+            },
+            "knowsAbout": [
+              "React",
+              "Next.js",
+              "Angular",
+              "TypeScript",
+              "JavaScript",
+              "Node.js",
+              "Express.js",
+              "Performance optimization",
+              "SEO",
+              "REST APIs"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bengaluru",
+              "addressCountry": "IN"
+            },
+            "@id": "https://anurag-kushwaha.in/#person",
+            "mainEntityOfPage": {
+              "@id": "https://anurag-kushwaha.in/#profile"
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -118,4 +155,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-<!-- redeploy trigger 2026-09-26T22:30:51Z -->

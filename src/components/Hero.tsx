@@ -1,12 +1,9 @@
 import type { ReactNode } from "react";
 import { ArrowDown, Mail } from "lucide-react";
-import { motion } from "motion/react";
 import { siGithub } from "simple-icons";
 import { site } from "@/data/site";
 import { WaveCanvas } from "./WaveCanvas";
 import { BrandIcon, LinkedInIcon } from "./ui/icons";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const firstName = site.name.split(" ")[0] ?? site.name;
@@ -23,42 +20,30 @@ export function Hero() {
       />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease, delay: 0.1 }}
-          className="mb-5 text-base font-medium text-gray-500 md:text-lg dark:text-gray-400"
+        <p
+          className="motion-safe:animate-rise [--rise-y:12px] [--rise-duration:0.7s] [--rise-delay:0.1s] mb-5 text-base font-medium text-gray-500 md:text-lg dark:text-gray-400"
         >
           {site.title}
-        </motion.p>
+        </p>
 
         <h1 className="text-ink [text-shadow:0_1px_14px_rgb(255_255_255/0.9)] dark:text-white dark:[text-shadow:0_2px_18px_rgb(0_0_0/0.95)]">
-          <motion.span
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease, delay: 0.2 }}
-            className="block text-[clamp(2.75rem,5.2vw,5.75rem)] leading-[0.92] font-semibold tracking-[-0.065em]"
+          <span
+          className="motion-safe:animate-rise [--rise-y:24px] [--rise-duration:0.8s] [--rise-delay:0.2s] block text-[clamp(2.75rem,5.2vw,5.75rem)] leading-[0.92] font-semibold tracking-[-0.065em]"
           >
             Hi, I&apos;m
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.32 }}
-            className="mt-[clamp(0.375rem,0.7vw,0.875rem)] block text-[clamp(5.25rem,12vw,13rem)] leading-[0.82] font-semibold tracking-[-0.09em]"
+          </span>
+          <span
+          className="motion-safe:animate-rise [--rise-y:36px] [--rise-duration:0.9s] [--rise-delay:0.32s] mt-[clamp(0.375rem,0.7vw,0.875rem)] block text-[clamp(5.25rem,12vw,13rem)] leading-[0.82] font-semibold tracking-[-0.09em]"
           >
             {firstName}!
-          </motion.span>
+          </span>
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease, delay: 0.5 }}
-          className="mt-8 max-w-2xl text-base leading-relaxed text-gray-600 [text-shadow:0_1px_10px_rgb(255_255_255/0.9)] md:text-lg dark:text-gray-300 dark:[text-shadow:0_1px_10px_rgb(0_0_0/0.9)]"
+        <p
+          className="motion-safe:animate-rise [--rise-y:12px] [--rise-duration:0.7s] [--rise-delay:0.5s] mt-8 max-w-2xl text-base leading-relaxed text-gray-600 [text-shadow:0_1px_10px_rgb(255_255_255/0.9)] md:text-lg dark:text-gray-300 dark:[text-shadow:0_1px_10px_rgb(0_0_0/0.9)]"
         >
           {site.hero.lede}
-        </motion.p>
+        </p>
       </div>
 
       <ul className="absolute bottom-8 left-6 z-10 hidden flex-col gap-3 sm:flex md:left-10" aria-label="Social links">

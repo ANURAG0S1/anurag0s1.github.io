@@ -9,6 +9,21 @@
   --color-ink: #191919;
 
   --animate-caret: caret 1s steps(1) infinite;
+  /* Intro typing: each letter stays out of the layout until its own delay passes. */
+  --animate-intro-letter: intro-letter 1ms linear both;
+  @keyframes intro-letter {
+    from {
+      display: none;
+    }
+  }
+  /* Hero entrance, done in CSS so it plays from the prerendered HTML without waiting for JavaScript. */
+  --animate-rise: rise var(--rise-duration, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0s) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise-y, 12px));
+    }
+  }
   @keyframes caret {
     50% {
       opacity: 0;
@@ -34,6 +49,28 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ink dark:outline-white;
+  }
+}
+
+@layer components {
+  /* Scroll reveal used by <Reveal>: hidden until it scrolls into view, then fades and lifts in. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal[data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }
 
