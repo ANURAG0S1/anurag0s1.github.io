@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, ArrowUp, Briefcase, Mail, MapPin, Phone } from "lucide-react";
-import { siGithub } from "simple-icons";
+import { siGithub, siX } from "simple-icons";
 import { nav, site } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { BrandIcon, LinkedInIcon } from "./ui/icons";
@@ -55,6 +55,12 @@ export function Contact() {
               <Pill href={site.social.github} className="bg-ink text-white dark:bg-white dark:text-ink">
                 <BrandIcon icon={siGithub} className="size-4" />
                 GitHub
+              </Pill>
+            </li>
+            <li>
+              <Pill href={site.social.x} className="bg-black text-white ring-1 ring-white/10 dark:bg-white dark:text-black">
+                <BrandIcon icon={siX} className="size-3.5" />
+                X
               </Pill>
             </li>
           </ul>
@@ -229,6 +235,15 @@ export function Footer() {
               className="grid size-10 place-items-center rounded-full bg-gray-100 text-gray-600 transition hover:text-ink dark:bg-white/10 dark:text-gray-300 dark:hover:text-white"
             >
               <BrandIcon icon={siGithub} className="size-4" />
+            </a>
+            <a
+              href={site.social.x}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X"
+              className="grid size-10 place-items-center rounded-full bg-gray-100 text-gray-600 transition hover:text-ink dark:bg-white/10 dark:text-gray-300 dark:hover:text-white"
+            >
+              <BrandIcon icon={siX} className="size-3.5" />
             </a>
           </div>
           <p className="mt-5 inline-flex items-center gap-2 text-base font-medium text-gray-500 dark:text-gray-400">

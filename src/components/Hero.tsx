@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowDown, Mail } from "lucide-react";
-import { siGithub } from "simple-icons";
+import { siGithub, siX } from "simple-icons";
 import { site } from "@/data/site";
 import { WaveCanvas } from "./WaveCanvas";
 import { BrandIcon, LinkedInIcon } from "./ui/icons";
@@ -52,6 +52,9 @@ export function Hero() {
         </SocialIcon>
         <SocialIcon href={site.social.github} label="GitHub">
           <BrandIcon icon={siGithub} className="size-[18px]" />
+        </SocialIcon>
+        <SocialIcon href={site.social.x} label="X">
+          <BrandIcon icon={siX} className="size-4" />
         </SocialIcon>
         <SocialIcon href={`mailto:${site.email}`} label="Email">
           <Mail className="size-[18px]" />

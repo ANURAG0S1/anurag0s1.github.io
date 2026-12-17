@@ -16,6 +16,7 @@ export const site = {
   social: {
     linkedin: "https://www.linkedin.com/in/anurag0s1",
     github: "https://github.com/ANURAG0S1",
+    x: "https://x.com/anurag0s1",
   },
   hero: {
     eyebrow: "SDE I · Cleartrip · Bengaluru",
